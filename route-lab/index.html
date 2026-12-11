@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142d2a">
+<meta name="description" content="Explore how Dijkstra and A* find a route through a fictional campus, one station at a time.">
+<title>RouteLab | Interactive pathfinding atlas</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#controls">Skip to route controls</a>
+<header class="sitebar">
+<div class="brand"><span class="mark" aria-hidden="true">◇</span><span>RouteLab</span></div>
+<span class="edition">AN INTERACTIVE PATHFINDING ATLAS</span>
+<span class="tag">FIELD GUIDE / 01</span>
+</header>
+<main>
+<section class="intro">
+<div><p class="eyebrow"><span></span> GRAPH SEARCH, MADE VISIBLE</p><h1>Every route<br><em>tells a story.</em></h1></div>
+<p>Set two stops and watch the search unfold. Then close a link to see how Dijkstra and A* find another way through the same campus.</p>
+</section>
+<div class="workspace">
+<section class="panel atlas" aria-labelledby="atlas-title">
+<header class="paneltop"><div><p class="eyebrow">01 / TRANSIT MAP</p><h2 id="atlas-title">Juniper Campus</h2></div><span class="tag map-tag">FICTIONAL WALKING NETWORK</span></header>
+<div class="map-shell"><svg id="map" viewBox="0 0 750 520" role="group" aria-label="Juniper Campus stations and walking links"></svg></div>
+<div class="map-key"><span><i class="key start"></i> Origin</span><span><i class="key end"></i> Destination</span><span><i class="key visited"></i> Explored</span><span><i class="key frontier"></i> Frontier</span><span><i class="key closed"></i> Closed</span></div>
+<div class="map-note" id="map-note">Select any station on the map to make it your destination.</div>
+</section>
+<section class="panel controls" id="controls" aria-labelledby="control-title">
+<header class="paneltop"><div><p class="eyebrow">02 / CONTROL ROOM</p><h2 id="control-title">Plan a route</h2></div></header>
+<div class="controlbody">
+<div class="fields">
+<label for="from">ORIGIN<select id="from"></select></label>
+<button id="swap" class="icon" type="button" aria-label="Swap origin and destination" title="Swap origin and destination">⇄</button>
+<label for="to">DESTINATION<select id="to"></select></label>
+</div>
+<div class="algo-label"><span>SEARCH ALGORITHM</span><a href="#comparison">Compare results ↓</a></div>
+<div class="seg" role="group" aria-label="Search algorithm"><button type="button" data-algo="astar" aria-pressed="true">A*</button><button type="button" data-algo="dijkstra" aria-pressed="false">Dijkstra</button></div>
+<p id="algo-help" class="algorithm-help"></p>
+<div class="actions"><button type="button" class="primary" id="play">▶ Play search</button><button type="button" id="step">Step →</button><button type="button" id="reset" class="icon" aria-label="Reset playback" title="Reset playback">↺</button></div>
+<div class="track" role="progressbar" aria-label="Search progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress"></i></div>
+<div class="play-info"><span id="frame">Ready to explore</span><span id="count">0 / 0 steps</span></div>
+</div>
+<details class="closures"><summary><span>Network closures</span><span class="badge" id="closed-count">0 closed</span></summary>
+<div class="closure-body"><div class="closure-actions"><button type="button" id="example">Try a detour</button><button type="button" id="clear">Clear all</button></div>
+<p>Turn off a link to simulate a closure. You can also select a link on the map while this panel is open.</p>
+<div class="links" id="links"></div></div></details>
+</section>
+</div>
+<section class="panel comparison" id="comparison" aria-labelledby="compare-title">
+<header class="paneltop"><div><p class="eyebrow">03 / SEARCH TELEMETRY</p><h2 id="compare-title">Same map. Different search.</h2></div><span class="tag map-tag">COST = WALKING MINUTES</span></header>
+<div class="measurements">
+<article class="measurement"><span class="measure-name">Dijkstra</span><strong id="d-cost">—</strong><p id="d-visited"></p></article>
+<article class="measurement"><span class="measure-name">A*</span><strong id="a-cost">—</strong><p id="a-visited"></p></article>
+<article class="measurement insight"><span class="measure-name">SELECTED ROUTE</span><p id="outcome"></p><p id="route"></p></article>
+</div>
+</section>
+<footer><span>ROUTELAB / JUNIPER CAMPUS</span><span>Keyboard: Space plays or pauses · → steps</span><a href="../">Back to showcase ↗</a></footer>
+</main>
+<noscript>RouteLab needs JavaScript to draw the map and calculate routes.</noscript>
+</body></html>

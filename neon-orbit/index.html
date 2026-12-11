@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080d1d">
+<meta name="description" content="A neon orbital courier arcade game. Catch transmitters, dodge debris, and keep your run alive.">
+<title>Neon Orbit | Orbital Courier</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main class="cabinet">
+  <header class="masthead">
+    <div class="identity"><span class="badge-icon" aria-hidden="true">◈</span><div><div class="eyebrow">SECTOR STUDIO / ARCADE 01</div><h1>NEON<span>ORBIT</span></h1></div></div>
+    <button type="button" class="small-button" id="mute" aria-pressed="true">Sound off</button>
+  </header>
+  <section class="hud" aria-label="Game stats">
+    <div class="stat"><span>SCORE</span><strong id="score">00000</strong></div>
+    <div class="stat stat-time"><span>TIME LEFT</span><strong id="timer">43.0</strong></div>
+    <div class="stat"><span>HULL</span><strong id="hull" aria-label="3 hull remaining">◆◆◆</strong></div>
+    <div class="stat"><span>BEST</span><strong id="best">00000</strong></div>
+  </section>
+  <div class="playfield">
+    <div class="radar-label"><span class="status-dot" aria-hidden="true"></span><span id="sector">SECTOR 01</span></div>
+    <div id="next-ring" class="next-ring" aria-hidden="true">NEXT / MID</div>
+    <canvas id="screen" width="650" height="540" aria-label="Orbital courier arena with three circular flight rings">Use the controls below to change rings. Canvas is needed to display the arena.</canvas>
+    <div class="overlay" id="overlay">
+      <section class="mission" aria-labelledby="mission-title">
+        <p class="mission-code" id="mission-code">COURIER CONTRACT / 001</p>
+        <h2 id="mission-title">Catch the<br><em>signal.</em></h2>
+        <p id="mission-copy">Thread three orbital lanes. Collect <b>cyan transmitters</b>, dodge <b class="warm">orange debris</b>, and keep your clock alive.</p>
+        <button type="button" id="primary">Launch run <span aria-hidden="true">↗</span></button>
+        <p class="mission-controls" id="mission-controls">Each delivery adds time. Four deliveries recharge your pulse.</p>
+      </section>
+    </div>
+    <p class="flight-log" id="flight-log" aria-live="polite">SYSTEM READY / WAITING FOR LAUNCH</p>
+  </div>
+  <section class="controls" aria-label="Flight controls">
+    <button type="button" id="inner" disabled><kbd>↑</kbd><span>Inner</span></button>
+    <button type="button" id="outer" disabled><kbd>↓</kbd><span>Outer</span></button>
+    <button type="button" id="pulse" disabled><kbd>␣</kbd><span>Pulse <b id="charges">1</b></span></button>
+    <button type="button" id="pause" disabled><kbd>P</kbd><span>Pause</span></button>
+  </section>
+  <footer><span><i class="cyan"></i>Delivery <i class="orange"></i>Debris</span><span>NO LOGIN · LOCAL BEST</span></footer>
+  <noscript>This game requires JavaScript.</noscript>
+</main>
+<script type="module" src="game.mjs"></script>
+</body>
+</html>
