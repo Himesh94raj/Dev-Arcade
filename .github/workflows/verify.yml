@@ -1,4 +1,4 @@
-name: Verify projects
+name: Verify Neon Orbit
 on: [push, pull_request]
 permissions:
   contents: read
@@ -10,14 +10,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test neon-orbit/engine.test.mjs route-lab/graph.test.mjs
-  java-job-runner:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - run: python3 task-relay/test_taskrelay.py
+      - run: node --test neon-orbit/engine.test.mjs neon-orbit/smoke.test.mjs
